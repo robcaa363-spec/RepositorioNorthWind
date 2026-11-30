@@ -1,5 +1,9 @@
 <Solution>
-  <Project Path="RepositorioNorthWind/RepositorioNorthWind.sqlproj">
+  <Project Path="NorthWindDW/NorthWindDW.sqlproj" Id="ac34a585-da63-48e1-82c3-f67e27384226">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="RepositorioNorthWind/RepositorioNorthWind.sqlproj" Id="2a51b8c5-acab-4b58-93ae-150015dfc1b6">
     <Build />
     <Deploy />
   </Project>
