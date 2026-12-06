@@ -7,6 +7,6 @@
     <SuppressTSqlWarnings>70588</SuppressTSqlWarnings>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="RepositorioNorthWind.Environment.publish.xml" />
+    <None Include="NorthWindOLTP.Environment.publish.xml" />
   </ItemGroup>
 </Project>
