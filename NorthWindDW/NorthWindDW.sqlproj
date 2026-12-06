@@ -6,4 +6,7 @@
     <ModelCollation>1033, CI</ModelCollation>
     <SuppressTSqlWarnings>70588</SuppressTSqlWarnings>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="NorthWindDW.Environment.publish.xml" />
+  </ItemGroup>
 </Project>
