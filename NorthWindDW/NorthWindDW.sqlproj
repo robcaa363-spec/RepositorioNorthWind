@@ -9,4 +9,8 @@
   <ItemGroup>
     <None Include="NorthWindDW.Environment.publish.xml" />
   </ItemGroup>
+  <ItemGroup>
+    <Build Remove="scripts\Script.PostDeployment.sql" />
+    <PostDeploy Include="scripts\Script.PostDeployment.sql" />
+  </ItemGroup>
 </Project>
