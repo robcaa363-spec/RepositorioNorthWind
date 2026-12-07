@@ -1,6 +1,6 @@
 ﻿CREATE TABLE [dbo].[Dim_Customer](
 	[CustomerSK] [int] IDENTITY(1,1) NOT NULL,
-	[CustomerID] [int] NOT NULL,
+	[CustomerID] [nchar](5) NOT NULL,
 	[CustomerName] [nvarchar](150) NOT NULL,
 	[CustomerType] [nvarchar](50) NULL,
 	[Email] [nvarchar](150) NULL,

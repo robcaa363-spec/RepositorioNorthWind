@@ -1,4 +1,8 @@
-﻿CREATE TABLE [dbo].[Dim_Branch](
+﻿/*
+    NOTA: Northwind no tiene sucursales; por sus columnas esta dimensión corresponde a dbo.Suppliers.
+    Dependencias existentes (staging, Fact_Sales, procedimientos DW_Merge* y Src_Branches).
+*/
+CREATE TABLE [dbo].[Dim_Branch](
 	[BranchSK] [int] IDENTITY(1,1) NOT NULL,
 	[BranchID] [int] NOT NULL,
 	[BranchName] [nvarchar](150) NOT NULL,
