@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.Build.Sql/2.4.0">
   <PropertyGroup>
     <Name>RepositorioNorthWind</Name>
-    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
     <ModelCollation>1033, CI</ModelCollation>
     <SuppressTSqlWarnings>70588</SuppressTSqlWarnings>
   </PropertyGroup>
