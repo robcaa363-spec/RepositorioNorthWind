@@ -21,7 +21,7 @@ BEGIN
   FROM 
     [dbo].[Customers] c
     LEFT JOIN [dbo].[CustomerCustomerDemo] d ON c.CustomerID=d.CustomerID
-    LEFT JOIN [dbo].[CustomerDemographics] g ON g.CustomerTypeID=g.CustomerTypeID
+    LEFT JOIN [dbo].[CustomerDemographics] g ON g.CustomerTypeID=d.CustomerTypeID
   WHERE 
     (c.[rowversion] > CONVERT(ROWVERSION,@startRow) AND c.[rowversion] <= CONVERT(ROWVERSION,@endRow))
     OR (d.[rowversion] > CONVERT(ROWVERSION,@startRow) AND d.[rowversion] <= CONVERT(ROWVERSION,@endRow))
