@@ -7,9 +7,7 @@
     <SuppressTSqlWarnings>70588</SuppressTSqlWarnings>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="NorthWindDW.Environment.publish.xml" />
-  </ItemGroup>
-  <ItemGroup>
+    <None Include="NorthWindDW.publish.xml" />
     <Build Remove="scripts\Script.PostDeployment.sql" />
     <PostDeploy Include="scripts\Script.PostDeployment.sql" />
   </ItemGroup>
