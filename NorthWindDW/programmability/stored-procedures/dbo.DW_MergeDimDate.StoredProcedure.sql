@@ -1,6 +1,6 @@
 ﻿CREATE   PROCEDURE [dbo].[DW_MergeDimDate]
-    @StartDate DATE = '2020-01-01',
-    @EndDate   DATE = '2035-12-31'
+     @StartDate DATE = '2020-01-01',
+     @EndDate   DATE = '2035-12-31'
 AS
 BEGIN
     SET NOCOUNT ON;
