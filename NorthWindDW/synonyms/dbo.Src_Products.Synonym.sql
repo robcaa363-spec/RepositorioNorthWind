@@ -1,0 +1,2 @@
+﻿CREATE SYNONYM [dbo].[Src_Products] FOR [SourceDB].[dbo].[Products]
+GO

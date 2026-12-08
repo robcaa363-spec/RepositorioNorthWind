@@ -1,0 +1,17 @@
+﻿CREATE   PROCEDURE [dbo].[DW_MergeDimBranch]
+AS
+BEGIN
+
+	UPDATE db
+	SET [BranchName] = sb.[BranchName]
+	   ,[Address]    = sb.[Address]
+	   ,[City]       = sb.[City]
+	   ,[State]      = sb.[State]
+	   ,[Country]    = sb.[Country]
+	   ,[Region]     = sb.[Region]
+	   ,[UpdateDate] = SYSDATETIME()
+	FROM [dbo].[Dim_Branch]       db
+	INNER JOIN [staging].[branch] sb ON (db.[BranchSK]=sb.[BranchSK])
+END
+
+GO

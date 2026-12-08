@@ -1,0 +1,2 @@
+﻿CREATE SYNONYM [dbo].[Src_Branches] FOR [SourceDB].[dbo].[Branches]
+GO

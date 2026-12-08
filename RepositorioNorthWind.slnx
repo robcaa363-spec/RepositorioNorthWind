@@ -1,10 +1,21 @@
 <Solution>
-  <Project Path="NorthWindDW/NorthWindDW.sqlproj" Id="ac34a585-da63-48e1-82c3-f67e27384226">
-    <Build />
-    <Deploy />
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Development" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Project Path="NorthWindDW/NorthWindDW.sqlproj" Type="42ea0dbd-9cf1-443e-919e-be9c484e4577" Id="ac34a585-da63-48e1-82c3-f67e27384226">
+    <BuildType Solution="Development|*" Project="Release" />
+    <Deploy Solution="Debug|*" />
+    <Deploy Solution="Release|*" />
   </Project>
-  <Project Path="RepositorioNorthWind/RepositorioNorthWind.sqlproj" Id="2a51b8c5-acab-4b58-93ae-150015dfc1b6">
-    <Build />
-    <Deploy />
+  <Project Path="NorthWindETL/NorthWindETL.dtproj" Type="c9674dcb-5085-4a16-b785-4c70dd1589bd">
+    <BuildType Project="Development" />
+    <Platform Project="?" />
+  </Project>
+  <Project Path="RepositorioNorthWind/NorthWindOLTP.sqlproj" Type="42ea0dbd-9cf1-443e-919e-be9c484e4577" Id="2a51b8c5-acab-4b58-93ae-150015dfc1b6">
+    <BuildType Solution="Development|*" Project="Release" />
+    <Deploy Solution="Debug|*" />
+    <Deploy Solution="Release|*" />
   </Project>
 </Solution>
