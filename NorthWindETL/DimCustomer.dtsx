@@ -11,8 +11,8 @@
   DTS:LocaleID="16394"
   DTS:ObjectName="DimCustomer"
   DTS:PackageType="5"
-  DTS:VersionBuild="20"
-  DTS:VersionGUID="{7A9B7F1B-2401-4FEF-A43B-0BABD6957372}">
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{FA4F03D4-2A41-4049-AE41-93B50183C537}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -37,35 +37,13 @@
   </DTS:Variables>
   <DTS:Executables>
     <DTS:Executable
-      DTS:refId="Package\Get LastRowVersion"
-      DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:Description="Execute SQL Task"
-      DTS:DTSID="{6D30A7F6-8785-4599-A872-4D335BC644E0}"
-      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="Get LastRowVersion"
-      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="0">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <SQLTask:SqlTaskData
-          SQLTask:Connection="{28AD5AFD-DB29-41F2-888D-0D063E4CDD13}"
-          SQLTask:SqlStatementSource="EXEC [dbo].[GetLastPackageRowVersion] 'Customers';"
-          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
-          <SQLTask:ResultBinding
-            SQLTask:ResultName="0"
-            SQLTask:DtsVariableName="User::LastRowVersion" />
-        </SQLTask:SqlTaskData>
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\GetCurrentRowVersion"
+      DTS:refId="Package\GET CurrentRowVersion"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{5DDD1B75-AEED-49A7-9B84-D009AA2B8E5B}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="GetCurrentRowVersion"
+      DTS:ObjectName="GET CurrentRowVersion"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -81,13 +59,35 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Load Customers"
+      DTS:refId="Package\GET LastRowVersion"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6D30A7F6-8785-4599-A872-4D335BC644E0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="GET LastRowVersion"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{28AD5AFD-DB29-41F2-888D-0D063E4CDD13}"
+          SQLTask:SqlStatementSource="EXEC [dbo].[GetLastPackageRowVersion] 'Customers';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::LastRowVersion" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\LOAD CUSTOMERS"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{AE436D28-8FA0-4007-B8EE-EFD64DB97F5D}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Load Customers"
+      DTS:ObjectName="LOAD CUSTOMERS"
       DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
       <DTS:Variables />
       <DTS:ObjectData>
@@ -95,42 +95,42 @@
           version="1">
           <components>
             <component
-              refId="Package\Load Customers\add columns"
+              refId="Package\LOAD CUSTOMERS\ADD COLUMNS"
               componentClassID="Microsoft.DerivedColumn"
               contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
               description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-              name="add columns"
+              name="ADD COLUMNS"
               usesDispositions="true">
               <inputs>
                 <input
-                  refId="Package\Load Customers\add columns.Inputs[Derived Column Input]"
+                  refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Inputs[Derived Column Input]"
                   description="Input to the Derived Column Transformation"
                   name="Derived Column Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Customers\add columns.Inputs[Derived Column Input].Columns[CustomerDesc]"
+                      refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Inputs[Derived Column Input].Columns[CustomerDesc]"
                       cachedDataType="nText"
                       cachedName="CustomerDesc"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerDesc]" />
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerDesc]" />
                   </inputColumns>
                   <externalMetadataColumns />
                 </input>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Customers\add columns.Outputs[Derived Column Output]"
+                  refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output]"
                   description="Default Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   name="Derived Column Output"
-                  synchronousInputId="Package\Load Customers\add columns.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\ADD COLUMNS.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[CustomerType]"
+                      refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[CustomerType]"
                       dataType="wstr"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       length="50"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[CustomerType]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[CustomerType]"
                       name="CustomerType"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -138,7 +138,7 @@
                           containsID="true"
                           dataType="System.String"
                           description="Derived Column Expression"
-                          name="Expression">(DT_WSTR,50)#{Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerDesc]}</property>
+                          name="Expression">(DT_WSTR,50)#{Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerDesc]}</property>
                         <property
                           containsID="true"
                           dataType="System.String"
@@ -148,11 +148,11 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[EffectiveStartDate]"
+                      refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[EffectiveStartDate]"
                       dataType="dbDate"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[EffectiveStartDate]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[EffectiveStartDate]"
                       name="EffectiveStartDate"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -170,11 +170,11 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[IsCurrent]"
+                      refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[IsCurrent]"
                       dataType="bool"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[IsCurrent]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[IsCurrent]"
                       name="IsCurrent"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -195,23 +195,23 @@
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Customers\add columns.Outputs[Derived Column Error Output]"
+                  refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Error Output]"
                   description="Error Output of the Derived Column Transformation"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Derived Column Error Output"
-                  synchronousInputId="Package\Load Customers\add columns.Inputs[Derived Column Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\ADD COLUMNS.Inputs[Derived Column Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\add columns.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Customers\add columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      refId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -220,11 +220,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Customers\dst Dim_Customer"
+              refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="dst Dim_Customer"
+              name="DST DIM CUSTOMER"
               usesDispositions="true"
               version="4">
               <properties>
@@ -277,7 +277,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Customers\dst Dim_Customer.Connections[OleDbConnection]"
+                  refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Connections[OleDbConnection]"
                   connectionManagerID="{28AD5AFD-DB29-41F2-888D-0D063E4CDD13}:external"
                   connectionManagerRefId="Project.ConnectionManagers[NorthWindDW]"
                   description="The OLE DB runtime connection used to access the database."
@@ -285,146 +285,146 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input]"
+                  refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[CustomerID]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[CustomerID]"
                       cachedDataType="wstr"
                       cachedLength="5"
                       cachedName="CustomerID"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerID]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerID]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[Address]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[Address]"
                       cachedDataType="wstr"
                       cachedLength="60"
                       cachedName="Address"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Address]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Address]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[City]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="15"
                       cachedName="City"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[City]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[City]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[City]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[Country]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[Country]"
                       cachedDataType="wstr"
                       cachedLength="15"
                       cachedName="Country"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Country]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Country]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[Phone]"
                       cachedDataType="wstr"
                       cachedLength="24"
                       cachedName="Phone"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Phone]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Phone]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[CustomerType]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[CustomerType]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="CustomerType"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[CustomerType]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[CustomerType]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[EffectiveStartDate]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[EffectiveStartDate]"
                       cachedDataType="dbDate"
                       cachedName="EffectiveStartDate"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[EffectiveStartDate]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[EffectiveStartDate]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
                       cachedDataType="bool"
                       cachedName="IsCurrent"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[IsCurrent]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[IsCurrent]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[CompanyName]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[CompanyName]"
                       cachedDataType="wstr"
                       cachedLength="40"
                       cachedName="CompanyName"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CompanyName]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CompanyName]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].Columns[Region]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].Columns[Region]"
                       cachedDataType="wstr"
                       cachedLength="15"
                       cachedName="Region"
-                      externalMetadataColumnId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[State]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Region]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Region]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerSK]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerSK]"
                       dataType="i4"
                       name="CustomerSK" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerID]"
                       dataType="wstr"
                       length="5"
                       name="CustomerID" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
                       dataType="wstr"
                       length="150"
                       name="CustomerName" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
                       dataType="wstr"
                       length="50"
                       name="CustomerType" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
                       dataType="wstr"
                       length="150"
                       name="Email" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
                       dataType="wstr"
                       length="30"
                       name="Phone" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
                       dataType="wstr"
                       length="250"
                       name="Address" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[City]"
                       dataType="wstr"
                       length="100"
                       name="City" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       dataType="wstr"
                       length="100"
                       name="State" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
                       dataType="wstr"
                       length="100"
                       name="Country" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
                       dataType="dbDate"
                       name="EffectiveStartDate" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveEndDate]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveEndDate]"
                       dataType="dbDate"
                       name="EffectiveEndDate" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       dataType="bool"
                       name="IsCurrent" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
                       dataType="dbTimeStamp2"
                       name="LoadDate" />
                   </externalMetadataColumns>
@@ -432,22 +432,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Customers\dst Dim_Customer.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\dst Dim_Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Customers\dst Dim_Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\dst Dim_Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -456,11 +456,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Customers\dst staging Customer"
+              refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER"
               componentClassID="Microsoft.OLEDBDestination"
               contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
               description="OLE DB Destination"
-              name="dst staging Customer"
+              name="DST STAGING CUSTOMER"
               usesDispositions="true"
               version="4">
               <properties>
@@ -513,7 +513,7 @@
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Customers\dst staging Customer.Connections[OleDbConnection]"
+                  refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Connections[OleDbConnection]"
                   connectionManagerID="{28AD5AFD-DB29-41F2-888D-0D063E4CDD13}:external"
                   connectionManagerRefId="Project.ConnectionManagers[NorthWindDW]"
                   description="The OLE DB runtime connection used to access the database."
@@ -521,140 +521,140 @@
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input]"
+                  refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input]"
                   errorOrTruncationOperation="Insert"
                   errorRowDisposition="FailComponent"
                   hasSideEffects="true"
                   name="OLE DB Destination Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[Address]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[Address]"
                       cachedDataType="wstr"
                       cachedLength="60"
                       cachedName="Address"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Address]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Address]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[City]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[City]"
                       cachedDataType="wstr"
                       cachedLength="15"
                       cachedName="City"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[City]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[City]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[City]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[Country]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[Country]"
                       cachedDataType="wstr"
                       cachedLength="15"
                       cachedName="Country"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Country]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Country]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[Phone]"
                       cachedDataType="wstr"
                       cachedLength="24"
                       cachedName="Phone"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Phone]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Phone]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[CustomerType]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[CustomerType]"
                       cachedDataType="wstr"
                       cachedLength="50"
                       cachedName="CustomerType"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[CustomerType]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[CustomerType]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[EffectiveStartDate]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[EffectiveStartDate]"
                       cachedDataType="dbDate"
                       cachedName="EffectiveStartDate"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[EffectiveStartDate]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[EffectiveStartDate]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
                       cachedDataType="bool"
                       cachedName="IsCurrent"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
-                      lineageId="Package\Load Customers\add columns.Outputs[Derived Column Output].Columns[IsCurrent]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      lineageId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output].Columns[IsCurrent]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[CustomerSK]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[CustomerSK]"
                       cachedDataType="i4"
                       cachedName="CustomerSK"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerSK]"
-                      lineageId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Match Output].Columns[CustomerSK]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerSK]"
+                      lineageId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Match Output].Columns[CustomerSK]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[CompanyName]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[CompanyName]"
                       cachedDataType="wstr"
                       cachedLength="40"
                       cachedName="CompanyName"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CompanyName]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CompanyName]" />
                     <inputColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].Columns[Region]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].Columns[Region]"
                       cachedDataType="wstr"
                       cachedLength="15"
                       cachedName="Region"
-                      externalMetadataColumnId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[State]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Region]" />
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Region]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerSK]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerSK]"
                       dataType="i4"
                       name="CustomerSK" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerName]"
                       dataType="wstr"
                       length="150"
                       name="CustomerName" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[CustomerType]"
                       dataType="wstr"
                       length="50"
                       name="CustomerType" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Email]"
                       dataType="wstr"
                       length="150"
                       name="Email" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Phone]"
                       dataType="wstr"
                       length="30"
                       name="Phone" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Address]"
                       dataType="wstr"
                       length="250"
                       name="Address" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[City]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[City]"
                       dataType="wstr"
                       length="100"
                       name="City" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[State]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[State]"
                       dataType="wstr"
                       length="100"
                       name="State" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[Country]"
                       dataType="wstr"
                       length="100"
                       name="Country" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveStartDate]"
                       dataType="dbDate"
                       name="EffectiveStartDate" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveEndDate]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[EffectiveEndDate]"
                       dataType="dbDate"
                       name="EffectiveEndDate" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
                       dataType="bool"
                       name="IsCurrent" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
                       dataType="dbTimeStamp2"
                       name="LoadDate" />
                   </externalMetadataColumns>
@@ -662,22 +662,22 @@
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Customers\dst staging Customer.Outputs[OLE DB Destination Error Output]"
+                  refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Outputs[OLE DB Destination Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\dst staging Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\dst staging Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Customers\dst staging Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      refId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\dst staging Customer.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -686,11 +686,11 @@
               </outputs>
             </component>
             <component
-              refId="Package\Load Customers\Lkp Dim_Customer"
+              refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER"
               componentClassID="Microsoft.Lookup"
               contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
               description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
-              name="Lkp Dim_Customer"
+              name="LKP DIM CUSTOMER"
               usesDispositions="true"
               version="6">
               <properties>
@@ -742,7 +742,7 @@ where [refTable].[CustomerID] = ?</property>
                   containsID="true"
                   dataType="System.String"
                   description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
-                  name="ParameterMap">#{Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerID]};</property>
+                  name="ParameterMap">#{Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerID]};</property>
                 <property
                   dataType="System.Int32"
                   description="Specifies the column code page to use when code page information is unavailable from the data source."
@@ -754,7 +754,7 @@ where [refTable].[CustomerID] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Customers\Lkp Dim_Customer.Connections[OleDbConnection]"
+                  refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Connections[OleDbConnection]"
                   connectionManagerID="{28AD5AFD-DB29-41F2-888D-0D063E4CDD13}:external"
                   connectionManagerRefId="Project.ConnectionManagers[NorthWindDW]"
                   description="Connection manager used to access lookup data."
@@ -762,15 +762,15 @@ where [refTable].[CustomerID] = ?</property>
               </connections>
               <inputs>
                 <input
-                  refId="Package\Load Customers\Lkp Dim_Customer.Inputs[Lookup Input]"
+                  refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Inputs[Lookup Input]"
                   name="Lookup Input">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Load Customers\Lkp Dim_Customer.Inputs[Lookup Input].Columns[CustomerID]"
+                      refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Inputs[Lookup Input].Columns[CustomerID]"
                       cachedDataType="wstr"
                       cachedLength="5"
                       cachedName="CustomerID"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerID]">
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerID]">
                       <properties>
                         <property
                           dataType="System.String"
@@ -788,17 +788,17 @@ where [refTable].[CustomerID] = ?</property>
               </inputs>
               <outputs>
                 <output
-                  refId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Match Output]"
+                  refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Match Output]"
                   errorOrTruncationOperation="Lookup"
                   exclusionGroup="1"
                   name="Lookup Match Output"
-                  synchronousInputId="Package\Load Customers\Lkp Dim_Customer.Inputs[Lookup Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Match Output].Columns[CustomerSK]"
+                      refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Match Output].Columns[CustomerSK]"
                       dataType="i4"
                       errorOrTruncationOperation="Copy Column"
-                      lineageId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Match Output].Columns[CustomerSK]"
+                      lineageId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Match Output].Columns[CustomerSK]"
                       name="CustomerSK"
                       truncationRowDisposition="FailComponent">
                       <properties>
@@ -812,30 +812,30 @@ where [refTable].[CustomerID] = ?</property>
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup No Match Output]"
+                  refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup No Match Output]"
                   description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
                   exclusionGroup="1"
                   name="Lookup No Match Output"
-                  synchronousInputId="Package\Load Customers\Lkp Dim_Customer.Inputs[Lookup Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Inputs[Lookup Input]">
                   <externalMetadataColumns />
                 </output>
                 <output
-                  refId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Error Output]"
+                  refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Error Output]"
                   exclusionGroup="1"
                   isErrorOut="true"
                   name="Lookup Error Output"
-                  synchronousInputId="Package\Load Customers\Lkp Dim_Customer.Inputs[Lookup Input]">
+                  synchronousInputId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Inputs[Lookup Input]">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      refId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -844,11 +844,11 @@ where [refTable].[CustomerID] = ?</property>
               </outputs>
             </component>
             <component
-              refId="Package\Load Customers\src Customers"
+              refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS"
               componentClassID="Microsoft.OLEDBSource"
               contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
               description="OLE DB Source"
-              name="src Customers"
+              name="SRC CUSTOMERS"
               usesDispositions="true"
               version="7">
               <properties>
@@ -893,7 +893,7 @@ where [refTable].[CustomerID] = ?</property>
               </properties>
               <connections>
                 <connection
-                  refId="Package\Load Customers\src Customers.Connections[OleDbConnection]"
+                  refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Connections[OleDbConnection]"
                   connectionManagerID="{F8CD9EC0-9F59-4693-A957-122E110D06FF}:external"
                   connectionManagerRefId="Project.ConnectionManagers[NorthWindOLTP]"
                   description="The OLE DB runtime connection used to access the database."
@@ -901,299 +901,299 @@ where [refTable].[CustomerID] = ?</property>
               </connections>
               <outputs>
                 <output
-                  refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output]"
+                  refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output]"
                   name="OLE DB Source Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerID]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
                       length="5"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerID]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerID]"
                       name="CustomerID"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CompanyName]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CompanyName]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[CompanyName]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[CompanyName]"
                       length="40"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CompanyName]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CompanyName]"
                       name="CompanyName"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[ContactName]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[ContactName]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
                       length="30"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[ContactName]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[ContactName]"
                       name="ContactName"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[ContactTitle]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[ContactTitle]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[ContactTitle]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[ContactTitle]"
                       length="30"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[ContactTitle]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[ContactTitle]"
                       name="ContactTitle"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Address]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Address]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Address]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Address]"
                       length="60"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Address]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Address]"
                       name="Address"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[City]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[City]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[City]"
                       length="15"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[City]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[City]"
                       name="City"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Region]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Region]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Region]"
                       length="15"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Region]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Region]"
                       name="Region"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[PostalCode]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[PostalCode]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[PostalCode]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[PostalCode]"
                       length="10"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[PostalCode]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[PostalCode]"
                       name="PostalCode"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Country]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Country]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Country]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Country]"
                       length="15"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Country]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Country]"
                       name="Country"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Phone]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
                       length="24"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Phone]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Phone]"
                       name="Phone"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Fax]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Fax]"
                       dataType="wstr"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Fax]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Fax]"
                       length="24"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[Fax]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[Fax]"
                       name="Fax"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[rowversion]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[rowversion]"
                       dataType="bytes"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[rowversion]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[rowversion]"
                       length="8"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[rowversion]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[rowversion]"
                       name="rowversion"
                       truncationRowDisposition="FailComponent" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerDesc]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerDesc]"
                       dataType="nText"
                       errorOrTruncationOperation="Conversion"
                       errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerDesc]"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].Columns[CustomerDesc]"
+                      externalMetadataColumnId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[CustomerDesc]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].Columns[CustomerDesc]"
                       name="CustomerDesc"
                       truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[CustomerID]"
                       dataType="wstr"
                       length="5"
                       name="CustomerID" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[CompanyName]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[CompanyName]"
                       dataType="wstr"
                       length="40"
                       name="CompanyName" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[ContactName]"
                       dataType="wstr"
                       length="30"
                       name="ContactName" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[ContactTitle]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[ContactTitle]"
                       dataType="wstr"
                       length="30"
                       name="ContactTitle" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Address]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Address]"
                       dataType="wstr"
                       length="60"
                       name="Address" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[City]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[City]"
                       dataType="wstr"
                       length="15"
                       name="City" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Region]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Region]"
                       dataType="wstr"
                       length="15"
                       name="Region" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[PostalCode]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[PostalCode]"
                       dataType="wstr"
                       length="10"
                       name="PostalCode" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Country]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Country]"
                       dataType="wstr"
                       length="15"
                       name="Country" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Phone]"
                       dataType="wstr"
                       length="24"
                       name="Phone" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[Fax]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[Fax]"
                       dataType="wstr"
                       length="24"
                       name="Fax" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[rowversion]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[rowversion]"
                       dataType="bytes"
                       length="8"
                       name="rowversion" />
                     <externalMetadataColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output].ExternalColumns[CustomerDesc]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output].ExternalColumns[CustomerDesc]"
                       dataType="nText"
                       name="CustomerDesc" />
                   </externalMetadataColumns>
                 </output>
                 <output
-                  refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output]"
+                  refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output]"
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
                       dataType="wstr"
                       length="5"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[CustomerID]"
                       name="CustomerID" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[CompanyName]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[CompanyName]"
                       dataType="wstr"
                       length="40"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[CompanyName]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[CompanyName]"
                       name="CompanyName" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ContactName]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ContactName]"
                       dataType="wstr"
                       length="30"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ContactName]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ContactName]"
                       name="ContactName" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ContactTitle]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ContactTitle]"
                       dataType="wstr"
                       length="30"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ContactTitle]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ContactTitle]"
                       name="ContactTitle" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Address]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Address]"
                       dataType="wstr"
                       length="60"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Address]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Address]"
                       name="Address" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[City]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[City]"
                       dataType="wstr"
                       length="15"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[City]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[City]"
                       name="City" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Region]"
                       dataType="wstr"
                       length="15"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Region]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Region]"
                       name="Region" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[PostalCode]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[PostalCode]"
                       dataType="wstr"
                       length="10"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[PostalCode]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[PostalCode]"
                       name="PostalCode" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Country]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Country]"
                       dataType="wstr"
                       length="15"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Country]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Country]"
                       name="Country" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Phone]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Phone]"
                       dataType="wstr"
                       length="24"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Phone]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Phone]"
                       name="Phone" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Fax]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Fax]"
                       dataType="wstr"
                       length="24"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[Fax]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[Fax]"
                       name="Fax" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[rowversion]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[rowversion]"
                       dataType="bytes"
                       length="8"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[rowversion]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[rowversion]"
                       name="rowversion" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[CustomerDesc]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[CustomerDesc]"
                       dataType="nText"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[CustomerDesc]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[CustomerDesc]"
                       name="CustomerDesc" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       name="ErrorCode"
                       specialFlags="1" />
                     <outputColumn
-                      refId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      refId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       dataType="i4"
-                      lineageId="Package\Load Customers\src Customers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      lineageId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1204,37 +1204,37 @@ where [refTable].[CustomerID] = ?</property>
           </components>
           <paths>
             <path
-              refId="Package\Load Customers.Paths[Derived Column Output]"
-              endId="Package\Load Customers\Lkp Dim_Customer.Inputs[Lookup Input]"
+              refId="Package\LOAD CUSTOMERS.Paths[Derived Column Output]"
+              endId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Inputs[Lookup Input]"
               name="Derived Column Output"
-              startId="Package\Load Customers\add columns.Outputs[Derived Column Output]" />
+              startId="Package\LOAD CUSTOMERS\ADD COLUMNS.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load Customers.Paths[Lookup Match Output]"
-              endId="Package\Load Customers\dst staging Customer.Inputs[OLE DB Destination Input]"
+              refId="Package\LOAD CUSTOMERS.Paths[Lookup Match Output]"
+              endId="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER.Inputs[OLE DB Destination Input]"
               name="Lookup Match Output"
-              startId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup Match Output]" />
+              startId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load Customers.Paths[Lookup No Match Output]"
-              endId="Package\Load Customers\dst Dim_Customer.Inputs[OLE DB Destination Input]"
+              refId="Package\LOAD CUSTOMERS.Paths[Lookup No Match Output]"
+              endId="Package\LOAD CUSTOMERS\DST DIM CUSTOMER.Inputs[OLE DB Destination Input]"
               name="Lookup No Match Output"
-              startId="Package\Load Customers\Lkp Dim_Customer.Outputs[Lookup No Match Output]" />
+              startId="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Load Customers.Paths[OLE DB Source Output]"
-              endId="Package\Load Customers\add columns.Inputs[Derived Column Input]"
+              refId="Package\LOAD CUSTOMERS.Paths[OLE DB Source Output]"
+              endId="Package\LOAD CUSTOMERS\ADD COLUMNS.Inputs[Derived Column Input]"
               name="OLE DB Source Output"
-              startId="Package\Load Customers\src Customers.Outputs[OLE DB Source Output]" />
+              startId="Package\LOAD CUSTOMERS\SRC CUSTOMERS.Outputs[OLE DB Source Output]" />
           </paths>
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Merge Dim_Customer"
+      DTS:refId="Package\MERGE DIM CUSTOMER"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{6481559D-BE7D-4B0F-8A37-B49F3FA452B1}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Merge Dim_Customer"
+      DTS:ObjectName="MERGE DIM CUSTOMER"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -1245,13 +1245,13 @@ where [refTable].[CustomerID] = ?</property>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Truncate staging Customer"
+      DTS:refId="Package\TRUNCATE STAGING CUSTOMER"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{1BCBD668-7E5A-464B-A28D-DB28F0D5A2C7}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Truncate staging Customer"
+      DTS:ObjectName="TRUNCATE STAGING CUSTOMER"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -1262,13 +1262,13 @@ where [refTable].[CustomerID] = ?</property>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Update LastRowVersion"
+      DTS:refId="Package\UPDATE LastRowVersion"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{897C7F9B-EA16-400C-A082-D1EC866615DC}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Update LastRowVersion"
+      DTS:ObjectName="UPDATE LastRowVersion"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
       DTS:ThreadHint="0">
       <DTS:Variables />
@@ -1291,42 +1291,42 @@ where [refTable].[CustomerID] = ?</property>
       DTS:refId="Package.PrecedenceConstraints[Constraint]"
       DTS:CreationName=""
       DTS:DTSID="{30026D90-8CFD-44BD-BFA4-6848E554B21C}"
-      DTS:From="Package\Truncate staging Customer"
+      DTS:From="Package\TRUNCATE STAGING CUSTOMER"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
-      DTS:To="Package\Get LastRowVersion" />
+      DTS:To="Package\GET LastRowVersion" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
       DTS:CreationName=""
       DTS:DTSID="{2D2F0752-0B48-422F-8F69-F9CB4A273D7A}"
-      DTS:From="Package\Get LastRowVersion"
+      DTS:From="Package\GET LastRowVersion"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 1"
-      DTS:To="Package\GetCurrentRowVersion" />
+      DTS:To="Package\GET CurrentRowVersion" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
       DTS:CreationName=""
       DTS:DTSID="{0541A993-3DDD-4050-AC4E-5639CD25C4F0}"
-      DTS:From="Package\GetCurrentRowVersion"
+      DTS:From="Package\GET CurrentRowVersion"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 2"
-      DTS:To="Package\Load Customers" />
+      DTS:To="Package\LOAD CUSTOMERS" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
       DTS:CreationName=""
       DTS:DTSID="{BA793A0B-8787-4476-AE80-2D1503AE1691}"
-      DTS:From="Package\Load Customers"
+      DTS:From="Package\LOAD CUSTOMERS"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 3"
-      DTS:To="Package\Merge Dim_Customer" />
+      DTS:To="Package\MERGE DIM CUSTOMER" />
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
       DTS:CreationName=""
       DTS:DTSID="{802AF168-D7D0-48F3-AF6F-9A83B83672C4}"
-      DTS:From="Package\Merge Dim_Customer"
+      DTS:From="Package\MERGE DIM CUSTOMER"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 4"
-      DTS:To="Package\Update LastRowVersion" />
+      DTS:To="Package\UPDATE LastRowVersion" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -1341,43 +1341,43 @@ where [refTable].[CustomerID] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="206,42"
-          Id="Package\Truncate staging Customer"
-          TopLeft="245,29" />
+          Size="235,42"
+          Id="Package\TRUNCATE STAGING CUSTOMER"
+          TopLeft="226,23" />
         <NodeLayout
-          Size="155,42"
-          Id="Package\Load Customers"
-          TopLeft="268.888888888889,279.222222222222" />
+          Size="169,42"
+          Id="Package\LOAD CUSTOMERS"
+          TopLeft="259.888888888889,279.222222222222" />
         <NodeLayout
-          Size="173,42"
-          Id="Package\Get LastRowVersion"
+          Size="176,42"
+          Id="Package\GET LastRowVersion"
           TopLeft="256.666666666667,101.222222222222" />
         <NodeLayout
-          Size="186,42"
-          Id="Package\GetCurrentRowVersion"
+          Size="192,42"
+          Id="Package\GET CurrentRowVersion"
           TopLeft="247.444444444444,183.222222222222" />
         <NodeLayout
-          Size="181,42"
-          Id="Package\Merge Dim_Customer"
+          Size="193,42"
+          Id="Package\MERGE DIM CUSTOMER"
           TopLeft="252.666666666667,365.222222222222" />
         <NodeLayout
-          Size="190,42"
-          Id="Package\Update LastRowVersion"
+          Size="195,42"
+          Id="Package\UPDATE LastRowVersion"
           TopLeft="248.333333333333,452.666666666667" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="345.583333333333,71">
+          TopLeft="344.083333333333,65">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30.2222222222222"
+              EndConnector="0,36.2222222222222"
               Start="0,0"
-              End="0,22.7222222222222">
+              End="0,28.7222222222222">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.7222222222222" />
+                    End="0,28.7222222222222" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -1388,7 +1388,7 @@ where [refTable].[CustomerID] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="341.805555555556,143.222222222222">
+          TopLeft="344.055555555556,143.222222222222">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1410,7 +1410,7 @@ where [refTable].[CustomerID] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="343.416666666667,225.222222222222">
+          TopLeft="343.916666666667,225.222222222222">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1432,7 +1432,7 @@ where [refTable].[CustomerID] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="344.777777777778,321.222222222222">
+          TopLeft="346.777777777778,321.222222222222">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1454,7 +1454,7 @@ where [refTable].[CustomerID] = ?</property>
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="343.25,407.222222222222">
+          TopLeft="347.5,407.222222222222">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1478,21 +1478,21 @@ where [refTable].[CustomerID] = ?</property>
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\Load Customers">
+    design-time-name="Package\LOAD CUSTOMERS">
     <LayoutInfo>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="146,42"
-          Id="Package\Load Customers\src Customers"
+          Size="161,42"
+          Id="Package\LOAD CUSTOMERS\SRC CUSTOMERS"
           TopLeft="240,76" />
         <NodeLayout
-          Size="138,42"
-          Id="Package\Load Customers\add columns"
+          Size="151,42"
+          Id="Package\LOAD CUSTOMERS\ADD COLUMNS"
           TopLeft="251,172" />
         <EdgeLayout
-          Id="Package\Load Customers.Paths[OLE DB Source Output]"
-          TopLeft="316.5,118">
+          Id="Package\LOAD CUSTOMERS.Paths[OLE DB Source Output]"
+          TopLeft="323.5,118">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1513,12 +1513,12 @@ where [refTable].[CustomerID] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="168,42"
-          Id="Package\Load Customers\Lkp Dim_Customer"
+          Size="177,42"
+          Id="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER"
           TopLeft="241,251" />
         <EdgeLayout
-          Id="Package\Load Customers.Paths[Derived Column Output]"
-          TopLeft="322.5,214">
+          Id="Package\LOAD CUSTOMERS.Paths[Derived Column Output]"
+          TopLeft="328,214">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1539,58 +1539,58 @@ where [refTable].[CustomerID] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="166,42"
-          Id="Package\Load Customers\dst Dim_Customer"
-          TopLeft="245,357" />
+          Size="178,42"
+          Id="Package\LOAD CUSTOMERS\DST DIM CUSTOMER"
+          TopLeft="237,372" />
         <EdgeLayout
-          Id="Package\Load Customers.Paths[Lookup No Match Output]"
-          TopLeft="326.5,293">
+          Id="Package\LOAD CUSTOMERS.Paths[Lookup No Match Output]"
+          TopLeft="327.75,293">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,64"
+              EndConnector="0,79"
               Start="0,0"
-              End="0,56.5">
+              End="0,71.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,56.5" />
+                    End="0,71.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-55.80638671875,22.4453125,111.6127734375,11.609375"
+              BoundingBox="-55.80638671875,29.9453125,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="179,42"
-          Id="Package\Load Customers\dst staging Customer"
-          TopLeft="561,255" />
+          Size="203,42"
+          Id="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER"
+          TopLeft="554,254" />
         <EdgeLayout
-          Id="Package\Load Customers.Paths[Lookup Match Output]"
-          TopLeft="409,274">
+          Id="Package\LOAD CUSTOMERS.Paths[Lookup Match Output]"
+          TopLeft="418,273.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="152,0"
+              EndConnector="136,0"
               Start="0,0"
-              End="144.5,0">
+              End="128.5,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="144.5,0" />
+                    End="128.5,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="24.05861328125,5,96.3827734375,11.609375"
+              BoundingBox="16.05861328125,5,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -1598,7 +1598,7 @@ where [refTable].[CustomerID] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Customers\src Customers">
+    design-time-name="Package\LOAD CUSTOMERS\SRC CUSTOMERS">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1606,7 +1606,7 @@ where [refTable].[CustomerID] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Customers\Lkp Dim_Customer">
+    design-time-name="Package\LOAD CUSTOMERS\LKP DIM CUSTOMER">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -1629,7 +1629,7 @@ where [refTable].[CustomerID] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Customers\dst Dim_Customer">
+    design-time-name="Package\LOAD CUSTOMERS\DST DIM CUSTOMER">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -1642,7 +1642,7 @@ where [refTable].[CustomerID] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Customers\dst staging Customer">
+    design-time-name="Package\LOAD CUSTOMERS\DST STAGING CUSTOMER">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
