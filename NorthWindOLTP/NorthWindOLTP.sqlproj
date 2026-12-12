@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>NorthWindOLTP</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{dd215fa0-9004-4bb4-a1eb-65714899ea98}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>NorthWindOLTP</RootNamespace>
+    <AssemblyName>NorthWindOLTP</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="schema" />
+    <Folder Include="schema\tables" />
+    <Folder Include="schema\views" />
+    <Folder Include="Programmability" />
+    <Folder Include="Programmability\stored-procedures" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="schema\tables\dbo.Categories.Table.sql" />
+    <Build Include="schema\tables\dbo.CustomerCustomerDemo.Table.sql" />
+    <Build Include="schema\tables\dbo.CustomerDemographics.Table.sql" />
+    <Build Include="schema\tables\dbo.Customers.Table.sql" />
+    <Build Include="schema\tables\dbo.Employees.Table.sql" />
+    <Build Include="schema\tables\dbo.EmployeeTerritories.Table.sql" />
+    <Build Include="schema\tables\dbo.OrderDetails.Table.sql" />
+    <Build Include="schema\tables\dbo.Orders.Table.sql" />
+    <Build Include="schema\tables\dbo.Products.Table.sql" />
+    <Build Include="schema\tables\dbo.Region.Table.sql" />
+    <Build Include="schema\tables\dbo.Shippers.Table.sql" />
+    <Build Include="schema\tables\dbo.Suppliers.Table.sql" />
+    <Build Include="schema\tables\dbo.Territories.Table.sql" />
+    <Build Include="schema\views\dbo.Alphabetical list of products.View.sql" />
+    <Build Include="schema\views\dbo.Category Sales for 1997.View.sql" />
+    <Build Include="schema\views\dbo.Current Product List.View.sql" />
+    <Build Include="schema\views\dbo.Customer and Suppliers by City.View.sql" />
+    <Build Include="schema\views\dbo.Invoices.View.sql" />
+    <Build Include="schema\views\dbo.Order Details Extended.View.sql" />
+    <Build Include="schema\views\dbo.Order Subtotals.View.sql" />
+    <Build Include="schema\views\dbo.Orders Qry.View.sql" />
+    <Build Include="schema\views\dbo.Product Sales for 1997.View.sql" />
+    <Build Include="schema\views\dbo.Products Above Average Price.View.sql" />
+    <Build Include="schema\views\dbo.Products by Category.View.sql" />
+    <Build Include="schema\views\dbo.Quarterly Orders.View.sql" />
+    <Build Include="schema\views\dbo.Sales by Category.View.sql" />
+    <Build Include="schema\views\dbo.Sales Totals by Amount.View.sql" />
+    <Build Include="schema\views\dbo.Summary of Sales by Quarter.View.sql" />
+    <Build Include="schema\views\dbo.Summary of Sales by Year.View.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.CustOrderHist.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.CustOrdersDetail.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.CustOrdersOrders.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.Employee Sales by Country.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.GetDatabaseRowVersion.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.Sales by Year.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.SalesByCategory.StoredProcedure.sql" />
+    <Build Include="Programmability\stored-procedures\dbo.Ten Most Expensive Products.StoredProcedure.sql" />
+  </ItemGroup>
+</Project>
