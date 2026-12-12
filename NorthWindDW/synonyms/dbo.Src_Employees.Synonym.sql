@@ -1,2 +1,0 @@
-﻿CREATE SYNONYM [dbo].[Src_Employees] FOR [SourceDB].[dbo].[Employees]
-GO
